@@ -56,6 +56,8 @@ uint16_t display_height();
  */
 uint16_t display_width();
 
+void display_output_text(const char *message);
+
 /**
  * @brief Function to draw multi-line text onto the display
  * @param x_start X coordinate to start drawing
@@ -71,7 +73,7 @@ uint16_t display_width();
  */
 void Paint_DrawMultilineText(UWORD x_start, UWORD y_start, const char *message,
                              uint16_t max_width, uint16_t font_width,
-                             UWORD color_fg, UWORD color_bg, void *font,
+                             UWORD color_fg, UWORD color_bg, const void *font,
                              bool is_center_aligned);
 
 /**

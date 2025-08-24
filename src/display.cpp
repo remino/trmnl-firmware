@@ -120,6 +120,28 @@ uint16_t display_width()
     return bbep.width();
 }
 
+void display_output_text(const char *message)
+{
+    bbep.allocBuffer(false);
+    bbep.fillScreen(BBEP_WHITE); // draw the image centered on a white background
+    bbep.setFont(nicoclean_8); //Roboto_20);
+    bbep.setTextColor(BBEP_BLACK, BBEP_WHITE);
+    bbep.setCursor(100, 100);
+    bbep.print(message);
+    bbep.writePlane();
+    bbep.refresh(REFRESH_FULL, true);
+    bbep.sleep(DEEP_SLEEP);
+    // auto width = display_width();
+    // UWORD y_start = 340;
+    // UWORD font_width = 18; // DEBUG
+    //
+    // bbep.fillScreen(BBEP_WHITE);
+    // Paint_DrawMultilineText(0, y_start, message, width, font_width, BBEP_BLACK, BBEP_WHITE, nicoclean_8, true);
+    // bbep.writePlane(PLANE_0);
+    // bbep.refresh(REFRESH_FULL, true);
+    // bbep.freeBuffer();
+}
+
 /**
  * @brief Function to draw multi-line text onto the display
  * @param x_start X coordinate to start drawing
