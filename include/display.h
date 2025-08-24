@@ -57,6 +57,7 @@ uint16_t display_height();
 uint16_t display_width();
 
 void display_output_text(const char *message);
+void fetchAndDisplayPNG();
 
 /**
  * @brief Function to draw multi-line text onto the display

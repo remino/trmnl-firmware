@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "secrets.h"
 #include <display.h>
 #include <PNGdec.h>
 #include <SPIFFS.h>
@@ -960,4 +961,49 @@ void display_sleep(void)
     bbep.einkPower(0);
     bbep.deInit();
 #endif
+}
+
+void fetchAndDisplayPNG() {
+    WiFiClientSecure client;
+    client.setInsecure(); // skip SSL cert verification
+
+    HTTPClient https;
+    https.begin(client, IMAGE_URL);
+
+    int httpCode = https.GET();
+    if (httpCode == 200) {
+        // Get image bytes
+        WiFiClient* stream = https.getStreamPtr();
+        size_t len = https.getSize();
+
+        // Allocate buffer
+        uint8_t* buffer = (uint8_t*) malloc(len);
+        if (!buffer) {
+            Serial.println("❌ Failed to allocate image buffer.");
+            return;
+        }
+
+        size_t bytesRead = 0;
+        while (https.connected() && bytesRead < len) {
+            if (stream->available()) {
+                buffer[bytesRead++] = stream->read();
+            }
+        }
+
+        Serial.printf("✅ Downloaded %u bytes.\n", bytesRead);
+
+        // Call display
+        int result = png_to_epd(buffer, bytesRead);
+        Serial.printf("🖼️ png_to_epd returned: %d\n", result);
+
+        free(buffer);
+
+        bbep.writePlane();
+        bbep.refresh(result, true);
+        bbep.sleep(DEEP_SLEEP);
+    } else {
+        Serial.printf("❌ HTTP error: %d\n", httpCode);
+    }
+
+    https.end();
 }

@@ -4,7 +4,7 @@
 #include <WiFiClientSecure.h>
 #include <esp_wifi.h>
 #include <esp_sleep.h>
-#include <secrets.h>
+#include "secrets.h"
 #include <display.h>
 #include "bb_epaper.h"
 #include "../lib/bb_epaper/Fonts/nicoclean_8.h"
@@ -38,35 +38,37 @@ void setup() {
   // const char* ipCStr = ipStr.c_str();
 
   // CONNECT ONLINE
-  WiFiClientSecure client;
-  client.setInsecure();
-  HTTPClient https;
-  String url = String("https://") + IP_CHECK_HOST + IP_CHECK_PATH;
-
+  // WiFiClientSecure client;
+  // client.setInsecure();
+  // HTTPClient https;
+  // String url = String("https://") + IP_CHECK_HOST + IP_CHECK_PATH;
+  //
   // GET WAN IP ADDRESS
-  String response;
-
-  if (https.begin(client, url)) {
-    int httpCode = https.GET();
-
-    if (httpCode > 0) {
-      response = https.getString();
-      Serial.println("Public IP: " + response);
-    } else {
-      Serial.printf("HTTPS GET failed, error: %s\n", https.errorToString(httpCode).c_str());
-    }
-
-    https.end();
-  } else {
-    Serial.println("Unable to connect to host.");
-  }
-
-  WiFi.disconnect(true);
-
+  // String response;
+  //
+  // if (https.begin(client, url)) {
+  //   int httpCode = https.GET();
+  //
+  //   if (httpCode > 0) {
+  //     response = https.getString();
+  //     Serial.println("Public IP: " + response);
+  //   } else {
+  //     Serial.printf("HTTPS GET failed, error: %s\n", https.errorToString(httpCode).c_str());
+  //   }
+  //
+  //   https.end();
+  // } else {
+  //   Serial.println("Unable to connect to host.");
+  // }
+  //
+  // WiFi.disconnect(true);
+  //
   // OUTPUT WAN IP ADDRESS TO DISPLAY
-  char dispText[128];
-  sprintf(dispText, "Hello from ESP32!\nYour WAN IP is:\n%s", response.c_str());
-  display_output_text(dispText);
+  // char dispText[128];
+  // sprintf(dispText, "Hello from ESP32!\nYour WAN IP is:\n%s", response.c_str());
+  // display_output_text(dispText);
+
+  fetchAndDisplayPNG();
 
   delay(10000); // Wait 10 seconds before sleeping
 
