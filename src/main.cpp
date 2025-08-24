@@ -64,7 +64,9 @@ void setup() {
   WiFi.disconnect(true);
 
   // OUTPUT WAN IP ADDRESS TO DISPLAY
-  display_output_text(response.c_str());
+  char dispText[128];
+  sprintf(dispText, "Hello from ESP32!\nYour WAN IP is:\n%s", response.c_str());
+  display_output_text(dispText);
 
   delay(10000); // Wait 10 seconds before sleeping
 
