@@ -2,4 +2,6 @@
 
 #define WIFI_SSID     "your-ssid-here"
 #define WIFI_PASSWORD "your-password-here"
+#define IP_CHECK_HOST "getmyip.example"
+#define IP_CHECK_PATH "/"
 
