@@ -4,7 +4,7 @@
 #include <WiFiClientSecure.h>
 #include <esp_wifi.h>
 #include <esp_sleep.h>
-#include <creds.h>
+#include <secrets.h>
 #include <display.h>
 #include "bb_epaper.h"
 #include "../lib/bb_epaper/Fonts/nicoclean_8.h"
